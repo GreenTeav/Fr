@@ -7,408 +7,482 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background-color: #13151b;
-      color: #f3f4f8;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-
-    /* Анимации персонажа и атмосферы */
-    @keyframes breathing {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50% { transform: translateY(-3.5px) scaleY(1.01); }
-    }
-
-    @keyframes headTilt {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.5deg); }
-    }
-
-    @keyframes hairSway {
-      0%, 100% { transform: skewX(0deg); }
-      50% { transform: skewX(1.3deg); }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) translateX(0px); }
-      50% { transform: translateY(-6px) translateX(4px); }
-    }
-
-    @keyframes floatReverse {
-      0%, 100% { transform: translateY(0px) translateX(0px); }
-      50% { transform: translateY(5px) translateX(-4px); }
-    }
-
-    @keyframes popHeart {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
-      }
-      60% {
-        opacity: 1;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% - 55px)) scale(1.2) rotate(var(--rot));
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--dx)), calc(-50% - 95px)) scale(0.9) rotate(var(--rot));
-      }
-    }
-
-    @keyframes popText {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, 10px) scale(0.8);
-      }
-      20% {
-        opacity: 1;
-        transform: translate(-50%, -15px) scale(1.05);
-      }
-      80% {
-        opacity: 1;
-        transform: translate(-50%, -35px) scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50px) scale(0.95);
-      }
-    }
-
-    @keyframes shakeAngry {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px) rotate(-1deg); }
-      75% { transform: translateX(4px) rotate(1deg); }
-    }
-
-    @keyframes bounceHappy {
-      0%, 100% { transform: translateY(0); }
-      40% { transform: translateY(-8px); }
-      70% { transform: translateY(-2px); }
-    }
-
-    .paused * {
-      animation-play-state: paused !important;
-    }
-
-    .frosya-body {
-      animation: breathing 3.8s ease-in-out infinite;
-      transform-origin: bottom center;
-    }
-
-    .frosya-head {
-      animation: headTilt 5.4s ease-in-out infinite;
-      transform-origin: 200px 210px;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .hair-sway {
-      animation: hairSway 4.6s ease-in-out infinite;
-      transform-origin: top center;
-    }
-
-    .frosya-react-happy {
-      animation: bounceHappy 0.55s ease-out;
-    }
-
-    .frosya-react-angry {
-      animation: shakeAngry 0.4s ease-in-out;
-    }
-
-    .bg-float-1 {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
-    .bg-float-2 {
-      animation: floatReverse 7.5s ease-in-out infinite;
-    }
-
-    .floating-particle {
-      position: absolute;
-      pointer-events: none;
-      z-index: 30;
-      animation: popHeart 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .floating-delta {
-      position: absolute;
-      pointer-events: none;
-      z-index: 35;
-      font-weight: 800;
-      font-size: 1.05rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-      animation: popText 1.25s ease-out forwards;
-    }
-
-    /* Кнопки-капсулы как на референсе */
-    .pill-btn {
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-    .pill-btn:hover:not(:disabled) {
-      transform: translateY(-1.5px);
-    }
-    .pill-btn:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    .pill-btn-active {
-      background-color: #7dd3fc !important;
-      color: #0f172a !important;
-      border-color: #bae6fd !important;
-      box-shadow: 0 0 20px rgba(125, 211, 252, 0.55);
-    }
-
-    /* Кастомный селект */
-    select.custom-select {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 1rem center;
-      background-size: 1.1rem;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Nunito', sans-serif; background-color: #13151b; color: #f3f4f8; margin: 0; padding: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow-x: hidden; }
+    @keyframes breathing { 0%, 100% { transform: translateY(0px) scaleY(1); } 50% { transform: translateY(-3.5px) scaleY(1.01); } }
+    @keyframes headTilt { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes hairSway { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(1.3deg); } }
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px) translateX(0px); } 50% { transform: translateY(-6px) translateX(4px); } }
+    @keyframes floatReverse { 0%, 100% { transform: translateY(0px) translateX(0px); } 50% { transform: translateY(5px) translateX(-4px); } }
+    @keyframes popHeart { 0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); } 60% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% - 55px)) scale(1.2) rotate(var(--rot)); } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 95px)) scale(0.9) rotate(var(--rot)); } }
+    @keyframes popText { 0% { opacity: 0; transform: translate(-50%, 10px) scale(0.8); } 20% { opacity: 1; transform: translate(-50%, -15px) scale(1.05); } 80% { opacity: 1; transform: translate(-50%, -35px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50px) scale(0.95); } }
+    @keyframes shakeAngry { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px) rotate(-1deg); } 75% { transform: translateX(4px) rotate(1deg); } }
+    @keyframes bounceHappy { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } 70% { transform: translateY(-2px); } }
+    .paused * { animation-play-state: paused !important; }
+    .frosya-body { animation: breathing 3.8s ease-in-out infinite; transform-origin: bottom center; }
+    .frosya-head { animation: headTilt 5.4s ease-in-out infinite; transform-origin: 200px 210px; transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .hair-sway { animation: hairSway 4.6s ease-in-out infinite; transform-origin: top center; }
+    .frosya-react-happy { animation: bounceHappy 0.55s ease-out; }
+    .frosya-react-angry { animation: shakeAngry 0.4s ease-in-out; }
+    .bg-float-1 { animation: floatSlow 6s ease-in-out infinite; }
+    .bg-float-2 { animation: floatReverse 7.5s ease-in-out infinite; }
+    .floating-particle { position: absolute; pointer-events: none; z-index: 30; animation: popHeart 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .floating-delta { position: absolute; pointer-events: none; z-index: 35; font-weight: 800; font-size: 1.05rem; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55); animation: popText 1.25s ease-out forwards; }
+    .pill-btn { transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .pill-btn:hover:not(:disabled) { transform: translateY(-1.5px); }
+    .pill-btn:active:not(:disabled) { transform: scale(0.96); }
+    .pill-btn-active { background-color: #7dd3fc !important; color: #0f172a !important; border-color: #bae6fd !important; box-shadow: 0 0 20px rgba(125, 211, 252, 0.55); }
+    select.custom-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.1rem; }
   </style>
 </head>
 <body class="p-2 sm:p-4 flex-col">
-
-  <!-- Главный контейнер карточки -->
   <main id="app-card" class="w-full max-w-[440px] bg-[#1e2128] rounded-[32px] shadow-[0_24px_65px_rgba(0,0,0,0.72)] border border-white/[0.08] overflow-hidden flex flex-col relative">
-
-    <!-- ВЕРХНИЙ БЛОК: Сцена с бирюзовым фоном -->
+    
     <section id="scene-container" class="relative w-full h-[335px] sm:h-[355px] overflow-hidden select-none cursor-pointer transition-all duration-700" style="background: linear-gradient(180deg, #7ff5e9 0%, #40e0d0 58%, #2dc4b6 100%);">
-
-      <!-- Бейдж режима -->
       <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
         <div id="mode-pill" class="px-4 py-1.5 rounded-full bg-[#4a3641]/80 backdrop-blur-md border border-white/25 shadow-md flex items-center gap-1.5">
           <span id="mode-badge-text" class="text-xs sm:text-sm font-bold tracking-wide text-white">Знакомство</span>
         </div>
       </div>
-
-      <!-- Кнопки управления -->
       <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
         <button id="sound-toggle-btn" title="Включить/выключить звук" class="w-10 h-10 rounded-full bg-[#3f3d47]/85 hover:bg-[#4e4b58] backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition active:scale-90 shadow-md">
-          <svg id="sound-icon-on" class="w-4 h-4 text-pink-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
-          </svg>
-          <svg id="sound-icon-off" class="w-4 h-4 text-gray-300 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" />
-          </svg>
+          <svg id="sound-icon-on" class="w-4 h-4 text-pink-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" /></svg>
+          <svg id="sound-icon-off" class="w-4 h-4 text-gray-300 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6" /></svg>
         </button>
-
         <button id="pause-toggle-btn" title="Пауза анимации" class="w-10 h-10 rounded-full bg-[#3f3d47]/85 hover:bg-[#4e4b58] backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition active:scale-90 shadow-md">
-          <svg id="pause-icon" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-            <rect x="6.5" y="5" width="3.8" height="14" rx="1.4" />
-            <rect x="13.7" y="5" width="3.8" height="14" rx="1.4" />
-          </svg>
-          <svg id="play-icon" class="w-4 h-4 text-pink-200 hidden" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M8 5.14v14l11-7-11-7z" />
-          </svg>
+          <svg id="pause-icon" class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.8" height="14" rx="1.4" /><rect x="13.7" y="5" width="3.8" height="14" rx="1.4" /></svg>
+          <svg id="play-icon" class="w-4 h-4 text-pink-200 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
         </button>
       </div>
-
       <div id="fx-layer" class="absolute inset-0 pointer-events-none z-30"></div>
 
       <svg id="frosya-svg" viewBox="0 0 400 355" class="w-full h-full object-contain pointer-events-none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="cherryHairBase" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#6b1d2f" />
-            <stop offset="45%" stop-color="#4d1120" />
-            <stop offset="100%" stop-color="#2c0711" />
-          </linearGradient>
-          <linearGradient id="cherryHairMid" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#7c2338" />
-            <stop offset="60%" stop-color="#521222" />
-            <stop offset="100%" stop-color="#310813" />
-          </linearGradient>
-          <linearGradient id="skinMain" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffece4" />
-            <stop offset="100%" stop-color="#f6d2c3" />
-          </linearGradient>
-          <linearGradient id="skinShade" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#e5b3a1" />
-            <stop offset="100%" stop-color="#d69c88" />
-          </linearGradient>
-          <linearGradient id="blackTeeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#2d2e36" />
-            <stop offset="55%" stop-color="#1d1e24" />
-            <stop offset="100%" stop-color="#14151a" />
-          </linearGradient>
-          <linearGradient id="metalFrame" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#e5e7eb" />
-            <stop offset="50%" stop-color="#cbd5e1" />
-            <stop offset="100%" stop-color="#94a3b8" />
-          </linearGradient>
-          <linearGradient id="lensTint" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
-            <stop offset="50%" stop-color="#fbcfe8" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.24" />
-          </linearGradient>
+          <linearGradient id="cherryHairBase" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b1d2f" /><stop offset="45%" stop-color="#4d1120" /><stop offset="100%" stop-color="#2c0711" /></linearGradient>
+          <linearGradient id="cherryHairMid" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#7c2338" /><stop offset="60%" stop-color="#521222" /><stop offset="100%" stop-color="#310813" /></linearGradient>
+          <linearGradient id="skinMain" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffece4" /><stop offset="100%" stop-color="#f6d2c3" /></linearGradient>
+          <linearGradient id="skinShade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e5b3a1" /><stop offset="100%" stop-color="#d69c88" /></linearGradient>
+          <linearGradient id="blackTeeGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#2d2e36" /><stop offset="55%" stop-color="#1d1e24" /><stop offset="100%" stop-color="#14151a" /></linearGradient>
+          <linearGradient id="metalFrame" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e5e7eb" /><stop offset="50%" stop-color="#cbd5e1" /><stop offset="100%" stop-color="#94a3b8" /></linearGradient>
+          <linearGradient id="lensTint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" /><stop offset="50%" stop-color="#fbcfe8" stop-opacity="0.08" /><stop offset="100%" stop-color="#ffffff" stop-opacity="0.24" /></linearGradient>
         </defs>
-
-        <!-- ДЕКОР ФОНА -->
         <g id="scene-decor">
-          <!-- Пунктирная арка (сделал темнее, чтобы выделялась на бирюзовом) -->
           <circle cx="200" cy="188" r="126" fill="none" stroke="#138c82" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 6" />
-
-          <!-- Облачка (сделал чуть прозрачнее и с голубым оттенком) -->
           <g class="bg-float-1" fill="#ffffff" fill-opacity="0.7">
-            <path d="M22,82 Q22,68 38,68 Q45,56 60,60 Q74,60 76,72 Q88,73 86,84 Q85,92 72,92 L32,92 Q20,92 22,82 Z" />
-            <path d="M316,112 Q316,100 328,100 Q334,90 347,94 Q358,94 360,104 Q370,105 368,114 Q367,121 356,121 L324,121 Q314,121 316,112 Z" />
-            <path d="M26,232 Q26,220 39,220 Q45,210 58,213 Q70,213 71,223 Q81,224 80,233 Q79,240 68,240 L35,240 Q24,240 26,232 Z" />
-            <path d="M312,248 Q312,235 326,235 Q333,224 348,228 Q361,228 363,239 Q374,240 372,250 Q371,258 359,258 L321,258 Q310,258 312,248 Z" />
+            <path d="M22,82 Q22,68 38,68 Q45,56 60,60 Q74,60 76,72 Q88,73 86,84 Q85,92 72,92 L32,92 Q20,92 22,82 Z" /><path d="M316,112 Q316,100 328,100 Q334,90 347,94 Q358,94 360,104 Q370,105 368,114 Q367,121 356,121 L324,121 Q314,121 316,112 Z" /><path d="M26,232 Q26,220 39,220 Q45,210 58,213 Q70,213 71,223 Q81,224 80,233 Q79,240 68,240 L35,240 Q24,240 26,232 Z" /><path d="M312,248 Q312,235 326,235 Q333,224 348,228 Q361,228 363,239 Q374,240 372,250 Q371,258 359,258 L321,258 Q310,258 312,248 Z" />
           </g>
-
           <g class="bg-float-2">
-            <path d="M84,132 C84,125 74,125 74,132 C74,139 84,146 84,146 C84,146 94,139 94,132 C94,125 84,125 84,132 Z" fill="#f9a8c4" opacity="0.8" />
-            <path d="M316,158 C316,151 306,151 306,158 C306,165 316,172 316,172 C316,172 326,165 326,158 C326,151 316,151 316,158 Z" fill="#f9a8c4" opacity="0.8" />
-            <path d="M294,76 C294,71 287,71 287,76 C287,81 294,86 294,86 C294,86 301,81 301,76 C301,71 294,71 294,76 Z" fill="#f472b6" opacity="0.65" />
-            <path d="M106,96 L108,103 L115,105 L108,107 L106,114 L104,107 L97,105 L104,103 Z" fill="#ffffff" opacity="0.9" />
-            <path d="M296,192 L298,198 L304,200 L298,202 L296,208 L294,202 L288,200 L294,198 Z" fill="#ffffff" opacity="0.85" />
-            <circle cx="96" cy="186" r="3" fill="#fde047" opacity="0.8" />
-            <circle cx="304" cy="118" r="2.5" fill="#f472b6" opacity="0.7" />
+            <path d="M84,132 C84,125 74,125 74,132 C74,139 84,146 84,146 C84,146 94,139 94,132 C94,125 84,125 84,132 Z" fill="#f9a8c4" opacity="0.8" /><path d="M316,158 C316,151 306,151 306,158 C306,165 316,172 316,172 C316,172 326,165 326,158 C326,151 316,151 316,158 Z" fill="#f9a8c4" opacity="0.8" /><path d="M294,76 C294,71 287,71 287,76 C287,81 294,86 294,86 C294,86 301,81 301,76 C301,71 294,71 294,76 Z" fill="#f472b6" opacity="0.65" /><path d="M106,96 L108,103 L115,105 L108,107 L106,114 L104,107 L97,105 L104,103 Z" fill="#ffffff" opacity="0.9" /><path d="M296,192 L298,198 L304,200 L298,202 L296,208 L294,202 L288,200 L294,198 Z" fill="#ffffff" opacity="0.85" /><circle cx="96" cy="186" r="3" fill="#fde047" opacity="0.8" /><circle cx="304" cy="118" r="2.5" fill="#f472b6" opacity="0.7" />
           </g>
-
           <g id="love-aura-hearts" opacity="0" class="transition-opacity duration-500">
-            <path d="M68,168 C68,161 58,161 58,168 C58,175 68,182 68,182 C68,182 78,175 78,168 C78,161 68,161 68,168 Z" fill="#fb7185" class="bg-float-1" />
-            <path d="M332,192 C332,185 322,185 322,192 C322,199 332,206 332,206 C332,206 342,199 342,192 C342,185 332,185 332,192 Z" fill="#f43f5e" class="bg-float-2" />
-            <path d="M120,66 C120,61 113,61 113,66 C113,71 120,76 120,76 C120,76 127,71 127,66 C127,61 120,61 120,66 Z" fill="#ec4899" class="bg-float-2" />
+            <path d="M68,168 C68,161 58,161 58,168 C58,175 68,182 68,182 C68,182 78,175 78,168 C78,161 68,161 68,168 Z" fill="#fb7185" class="bg-float-1" /><path d="M332,192 C332,185 322,185 322,192 C322,199 332,206 332,206 C332,206 342,199 342,192 C342,185 332,185 332,192 Z" fill="#f43f5e" class="bg-float-2" /><path d="M120,66 C120,61 113,61 113,66 C113,71 120,76 120,76 C120,76 127,71 127,66 C127,61 120,61 120,66 Z" fill="#ec4899" class="bg-float-2" />
           </g>
         </g>
-
-        <!-- ПЕРСОНАЖ ФРОСЯ -->
         <g id="frosya-character" class="frosya-body">
           <g class="hair-sway">
-            <path d="M132,102 C110,148 104,242 114,342 C145,352 255,352 286,342 C296,242 290,148 268,102 C245,58 155,58 132,102 Z" fill="url(#cherryHairBase)" />
-            <path d="M122,165 C102,222 98,288 108,350 C119,336 126,294 132,248 Z" fill="#2b0610" />
-            <path d="M278,165 C298,222 302,288 292,350 C281,336 274,294 268,248 Z" fill="#2b0610" />
+            <path d="M132,102 C110,148 104,242 114,342 C145,352 255,352 286,342 C296,242 290,148 268,102 C245,58 155,58 132,102 Z" fill="url(#cherryHairBase)" /><path d="M122,165 C102,222 98,288 108,350 C119,336 126,294 132,248 Z" fill="#2b0610" /><path d="M278,165 C298,222 302,288 292,350 C281,336 274,294 268,248 Z" fill="#2b0610" />
           </g>
-
-          <path d="M185,204 L185,244 L215,244 L215,204 Z" fill="url(#skinMain)" />
-          <path d="M185,207 Q200,224 215,207 L215,222 Q200,231 185,222 Z" fill="url(#skinShade)" opacity="0.6" />
-          <path d="M182,242 Q200,266 218,242" fill="none" stroke="#cbd5e1" stroke-width="1.1" opacity="0.85" />
-          <circle cx="200" cy="254" r="1.8" fill="#f8fafc" />
-
+          <path d="M185,204 L185,244 L215,244 L215,204 Z" fill="url(#skinMain)" /><path d="M185,207 Q200,224 215,207 L215,222 Q200,231 185,222 Z" fill="url(#skinShade)" opacity="0.6" /><path d="M182,242 Q200,266 218,242" fill="none" stroke="#cbd5e1" stroke-width="1.1" opacity="0.85" /><circle cx="200" cy="254" r="1.8" fill="#f8fafc" />
           <g id="frosya-clothes">
-            <path d="M164,238 Q200,256 236,238 L244,272 L156,272 Z" fill="url(#skinMain)" />
-            <path d="M134,242 C114,252 103,290 98,355 L302,355 C297,290 286,252 266,242 L235,237 Q200,264 165,237 Z" fill="url(#blackTeeGrad)" stroke="#111216" stroke-width="1.5" />
-            <path d="M165,237 Q200,264 235,237" fill="none" stroke="#363842" stroke-width="3" stroke-linecap="round" />
-            <path d="M142,272 Q148,308 144,345" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.65" />
-            <path d="M258,272 Q252,308 256,345" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.65" />
+            <path d="M164,238 Q200,256 236,238 L244,272 L156,272 Z" fill="url(#skinMain)" /><path d="M134,242 C114,252 103,290 98,355 L302,355 C297,290 286,252 266,242 L235,237 Q200,264 165,237 Z" fill="url(#blackTeeGrad)" stroke="#111216" stroke-width="1.5" /><path d="M165,237 Q200,264 235,237" fill="none" stroke="#363842" stroke-width="3" stroke-linecap="round" /><path d="M142,272 Q148,308 144,345" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.65" /><path d="M258,272 Q252,308 256,345" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.65" />
           </g>
-
           <g id="frosya-head-group" class="frosya-head">
-            <ellipse cx="145" cy="166" rx="6.5" ry="10.5" fill="#f6d2c3" />
-            <ellipse cx="255" cy="166" rx="6.5" ry="10.5" fill="#f6d2c3" />
-            <path d="M147,125 C147,90 253,90 253,125 C253,173 239,205 200,213 C161,205 147,173 147,125 Z" fill="url(#skinMain)" />
-
+            <ellipse cx="145" cy="166" rx="6.5" ry="10.5" fill="#f6d2c3" /><ellipse cx="255" cy="166" rx="6.5" ry="10.5" fill="#f6d2c3" /><path d="M147,125 C147,90 253,90 253,125 C253,173 239,205 200,213 C161,205 147,173 147,125 Z" fill="url(#skinMain)" />
             <g id="frosya-blush" opacity="0.48" class="transition-opacity duration-300">
-              <ellipse cx="166" cy="175" rx="13.5" ry="6.8" fill="#fb7185" />
-              <ellipse cx="234" cy="175" rx="13.5" ry="6.8" fill="#fb7185" />
-              <line x1="160" y1="173" x2="157" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="166" y1="173" x2="163" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="172" y1="173" x2="169" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="228" y1="173" x2="225" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="234" y1="173" x2="231" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
-              <line x1="240" y1="173" x2="237" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
+              <ellipse cx="166" cy="175" rx="13.5" ry="6.8" fill="#fb7185" /><ellipse cx="234" cy="175" rx="13.5" ry="6.8" fill="#fb7185" />
+              <line x1="160" y1="173" x2="157" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" /><line x1="166" y1="173" x2="163" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" /><line x1="172" y1="173" x2="169" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" /><line x1="228" y1="173" x2="225" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" /><line x1="234" y1="173" x2="231" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" /><line x1="240" y1="173" x2="237" y2="178" stroke="#f43f5e" stroke-width="1.5" stroke-linecap="round" />
             </g>
-
             <g id="eyes-container">
               <g id="eyes-open">
                 <g>
                   <ellipse cx="174" cy="156" rx="12.5" ry="11" fill="#ffffff" />
-                  <g id="iris-left" class="transition-transform duration-300">
-                    <circle cx="174" cy="156.5" r="8.2" fill="#4a2311" />
-                    <circle cx="174" cy="157" r="4.8" fill="#240e05" />
-                    <circle cx="174" cy="159.5" r="4.2" fill="#7c4124" opacity="0.6" />
-                    <circle cx="171" cy="153" r="2.7" fill="#ffffff" />
-                    <circle cx="177.5" cy="159.5" r="1.3" fill="#ffffff" />
-                  </g>
-                  <path d="M160,154 Q174,142 188,154" fill="none" stroke="#181216" stroke-width="3.2" stroke-linecap="round" />
-                  <path d="M160,154 L154,149.5 L162,152" fill="#181216" />
+                  <g id="iris-left" class="transition-transform duration-300"><circle cx="174" cy="156.5" r="8.2" fill="#4a2311" /><circle cx="174" cy="157" r="4.8" fill="#240e05" /><circle cx="174" cy="159.5" r="4.2" fill="#7c4124" opacity="0.6" /><circle cx="171" cy="153" r="2.7" fill="#ffffff" /><circle cx="177.5" cy="159.5" r="1.3" fill="#ffffff" /></g>
+                  <path d="M160,154 Q174,142 188,154" fill="none" stroke="#181216" stroke-width="3.2" stroke-linecap="round" /><path d="M160,154 L154,149.5 L162,152" fill="#181216" />
                 </g>
-
                 <g>
                   <ellipse cx="226" cy="156" rx="12.5" ry="11" fill="#ffffff" />
-                  <g id="iris-right" class="transition-transform duration-300">
-                    <circle cx="226" cy="156.5" r="8.2" fill="#4a2311" />
-                    <circle cx="226" cy="157" r="4.8" fill="#240e05" />
-                    <circle cx="226" cy="159.5" r="4.2" fill="#7c4124" opacity="0.6" />
-                    <circle cx="223" cy="153" r="2.7" fill="#ffffff" />
-                    <circle cx="229.5" cy="159.5" r="1.3" fill="#ffffff" />
-                  </g>
-                  <path d="M212,154 Q226,142 240,154" fill="none" stroke="#181216" stroke-width="3.2" stroke-linecap="round" />
-                  <path d="M240,154 L246,149.5 L238,152" fill="#181216" />
+                  <g id="iris-right" class="transition-transform duration-300"><circle cx="226" cy="156.5" r="8.2" fill="#4a2311" /><circle cx="226" cy="157" r="4.8" fill="#240e05" /><circle cx="226" cy="159.5" r="4.2" fill="#7c4124" opacity="0.6" /><circle cx="223" cy="153" r="2.7" fill="#ffffff" /><circle cx="229.5" cy="159.5" r="1.3" fill="#ffffff" /></g>
+                  <path d="M212,154 Q226,142 240,154" fill="none" stroke="#181216" stroke-width="3.2" stroke-linecap="round" /><path d="M240,154 L246,149.5 L238,152" fill="#181216" />
                 </g>
               </g>
-
               <g id="eyes-happy" class="hidden">
-                <path d="M161,158 Q174,145 186,158" fill="none" stroke="#181216" stroke-width="3.4" stroke-linecap="round" />
-                <path d="M161,158 L155,154" stroke="#181216" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M214,158 Q226,145 239,158" fill="none" stroke="#181216" stroke-width="3.4" stroke-linecap="round" />
-                <path d="M239,158 L245,154" stroke="#181216" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M161,158 Q174,145 186,158" fill="none" stroke="#181216" stroke-width="3.4" stroke-linecap="round" /><path d="M161,158 L155,154" stroke="#181216" stroke-width="2.4" stroke-linecap="round" /><path d="M214,158 Q226,145 239,158" fill="none" stroke="#181216" stroke-width="3.4" stroke-linecap="round" /><path d="M239,158 L245,154" stroke="#181216" stroke-width="2.4" stroke-linecap="round" />
               </g>
-
               <g id="eyes-love" class="hidden">
-                <path d="M174,152 C174,146 164,146 164,153 C164,160 174,166 174,166 C174,166 184,160 184,153 C184,146 174,146 174,152 Z" fill="#e11d48" />
-                <circle cx="170" cy="151" r="2" fill="#ffffff" />
-                <path d="M226,152 C226,146 216,146 216,153 C216,160 226,166 226,166 C226,166 236,160 236,153 C236,146 226,146 226,152 Z" fill="#e11d48" />
-                <circle cx="222" cy="151" r="2" fill="#ffffff" />
+                <path d="M174,152 C174,146 164,146 164,153 C164,160 174,166 174,166 C174,166 184,160 184,153 C184,146 174,146 174,152 Z" fill="#e11d48" /><circle cx="170" cy="151" r="2" fill="#ffffff" /><path d="M226,152 C226,146 216,146 216,153 C216,160 226,166 226,166 C226,166 236,160 236,153 C236,146 226,146 226,152 Z" fill="#e11d48" /><circle cx="222" cy="151" r="2" fill="#ffffff" />
               </g>
             </g>
-
             <g stroke="#3d141d" stroke-width="2.5" stroke-linecap="round" fill="none">
-              <path id="brow-left" d="M160,138 Q174,134 186,138" class="transition-all duration-300" />
-              <path id="brow-right" d="M214,138 Q226,134 240,138" class="transition-all duration-300" />
+              <path id="brow-left" d="M160,138 Q174,134 186,138" class="transition-all duration-300" /><path id="brow-right" d="M214,138 Q226,134 240,138" class="transition-all duration-300" />
             </g>
-
             <path d="M199,167 Q197,172 201,173" fill="none" stroke="#d48c77" stroke-width="1.9" stroke-linecap="round" />
-
             <g id="frosya-mouth">
-              <g id="mouth-calm">
-                <path d="M191,188 Q200,194 209,188" fill="none" stroke="#a62c4b" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M194,191 Q200,194.5 206,191" fill="none" stroke="#e16b88" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
-              </g>
-              <g id="mouth-shy" class="hidden">
-                <path d="M191,189 Q196,187 200,189.5 Q204,192 209,188" fill="none" stroke="#a62c4b" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M195,191.5 Q200,194 205,191.5" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" />
-              </g>
-              <g id="mouth-happy" class="hidden">
-                <path d="M189,186 Q200,201 211,186 Z" fill="#be185d" stroke="#881337" stroke-width="1.6" stroke-linejoin="round" />
-                <path d="M193,192 Q200,197 207,192 Q200,199 193,192 Z" fill="#fb7185" />
-              </g>
-              <g id="mouth-angry" class="hidden">
-                <path d="M192,192 Q200,186 208,192" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round" />
-                <path d="M157,177 Q153,184 160,189" fill="none" stroke="#e09f8b" stroke-width="1.8" stroke-linecap="round" />
-              </g>
+              <g id="mouth-calm"><path d="M191,188 Q200,194 209,188" fill="none" stroke="#a62c4b" stroke-width="2.4" stroke-linecap="round" /><path d="M194,191 Q200,194.5 206,191" fill="none" stroke="#e16b88" stroke-width="2.2" stroke-linecap="round" opacity="0.8" /></g>
+              <g id="mouth-shy" class="hidden"><path d="M191,189 Q196,187 200,189.5 Q204,192 209,188" fill="none" stroke="#a62c4b" stroke-width="2.4" stroke-linecap="round" /><path d="M195,191.5 Q200,194 205,191.5" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" /></g>
+              <g id="mouth-happy" class="hidden"><path d="M189,186 Q200,201 211,186 Z" fill="#be185d" stroke="#881337" stroke-width="1.6" stroke-linejoin="round" /><path d="M193,192 Q200,197 207,192 Q200,199 193,192 Z" fill="#fb7185" /></g>
+              <g id="mouth-angry" class="hidden"><path d="M192,192 Q200,186 208,192" fill="none" stroke="#9f1239" stroke-width="2.4" stroke-linecap="round" /><path d="M157,177 Q153,184 160,189" fill="none" stroke="#e09f8b" stroke-width="1.8" stroke-linecap="round" /></g>
               <ellipse id="mouth-surprised" class="hidden" cx="200" cy="190" rx="5" ry="6.5" fill="#be185d" stroke="#881337" stroke-width="1.6" />
             </g>
-
             <g id="frosya-glasses" class="transition-transform duration-300">
-              <ellipse cx="173" cy="157.5" rx="20.5" ry="17.5" fill="url(#lensTint)" stroke="url(#metalFrame)" stroke-width="2.3" />
-              <ellipse cx="227" cy="157.5" rx="20.5" ry="17.5" fill="url(#lensTint)" stroke="url(#metalFrame)" stroke-width="2.3" />
-              <path d="M193.5,155 Q200,152.5 206.5,155" fill="none" stroke="url(#metalFrame)" stroke-width="2.1" stroke-linecap="round" />
-              <path d="M192,158 Q194,162 192.5,165" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round" />
-              <path d="M208,158 Q206,162 207.5,165" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round" />
-              <line x1="147" y1="154" x2="152.5" y2="155.5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
-              <line x1="247.5" y1="155.5" x2="253" y2="154" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
-              <line x1="160" y1="149" x2="167" y2="165" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="214" y1="149" x2="221" y2="165" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
+              <ellipse cx="173" cy="157.5" rx="20.5" ry="17.5" fill="url(#lensTint)" stroke="url(#metalFrame)" stroke-width="2.3" /><ellipse cx="227" cy="157.5" rx="20.5" ry="17.5" fill="url(#lensTint)" stroke="url(#metalFrame)" stroke-width="2.3" /><path d="M193.5,155 Q200,152.5 206.5,155" fill="none" stroke="url(#metalFrame)" stroke-width="2.1" stroke-linecap="round" /><path d="M192,158 Q194,162 192.5,165" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round" /><path d="M208,158 Q206,162 207.5,165" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round" /><line x1="147" y1="154" x2="152.5" y2="155.5" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" /><line x1="247.5" y1="155.5" x2="253" y2="154" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" /><line x1="160" y1="149" x2="167" y2="165" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" /><line x1="214" y1="149" x2="221" y2="165" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round" />
             </g>
-
             <g id="frosya-hair-front">
-              <path d="M200,92 C172,88 144,104 136,138 C131,168 135,232 146,315 C154,272 153,205 154,154 C156,125 178,108 200,103 Z" fill="url(#cherryHairMid)" />
-              <path d="M200,92 C228,88 256,104 264,138 C269,168 265,232 254,315 C246,272 247,205 246,154 C244,125 222,108 200,103 Z" fill="url(#cherryHairMid)" />
-              <path d="M188,103 C174,118 164,145 162,188 C166,162 174,132 192,108 Z" fill="#6b1d2f" opacity="0.88" />
-              <path d="M212,103 C226,118 236,145 238,188 C234,162 226,132 208,108 Z" fill="#6b1d2f" opacity="0.88" />
-              <path d="M196,104 C190,130 189,165 193,196" fill="none" stroke="#5c1627" stroke-width="1.6" stroke-linecap="round" opacity="0.7" />
-              <path d="M156,116 Q174,106 190,112" fill="none" stroke="#a63a53" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
-              <path d="M210,112 Q226,106 244,116" fill="none" stroke="#a63a53
+              <path d="M200,92 C172,88 144,104 136,138 C131,168 135,232 146,315 C154,272 153,205 154,154 C156,125 178,108 200,103 Z" fill="url(#cherryHairMid)" /><path d="M200,92 C228,88 256,104 264,138 C269,168 265,232 254,315 C246,272 247,205 246,154 C244,125 222,108 200,103 Z" fill="url(#cherryHairMid)" /><path d="M188,103 C174,118 164,145 162,188 C166,162 174,132 192,108 Z" fill="#6b1d2f" opacity="0.88" /><path d="M212,103 C226,118 236,145 238,188 C234,162 226,132 208,108 Z" fill="#6b1d2f" opacity="0.88" /><path d="M196,104 C190,130 189,165 193,196" fill="none" stroke="#5c1627" stroke-width="1.6" stroke-linecap="round" opacity="0.7" /><path d="M156,116 Q174,106 190,112" fill="none" stroke="#a63a53" stroke-width="2.5" stroke-linecap="round" opacity="0.65" /><path d="M210,112 Q226,106 244,116" fill="none" stroke="#a63a53" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+            </g>
+          </g>
+          <g id="hands-cheek">
+            <path d="M148,355 L154,282 Q156,256 152,226 C149,212 153,196 159,188 C162,184 166,186 165,192 C164,200 163,208 164,214 C169,207 173,205 175,209 C177,213 174,224 170,235 L176,282 L182,355 Z" fill="url(#skinMain)" stroke="#d99f8c" stroke-width="1.3" stroke-linejoin="round" />
+            <g transform="translate(163, 256) rotate(-8)"><rect x="-11.5" y="-3.2" width="23" height="6.4" rx="3" fill="#e11d48" /><path d="M-9,-2 L-5,2 M-3,-2 L1,2 M3,-2 L7,2" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" /><path d="M9,2 Q13,8 11,14" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" /></g>
+          </g>
+          <g id="hands-glasses" class="hidden">
+            <path d="M138,355 L144,274 Q142,224 146,174 C147,165 152,158 156,161 C159,164 157,174 156,182 L166,274 L172,355 Z" fill="url(#skinMain)" stroke="#d99f8c" stroke-width="1.3" />
+            <g transform="translate(152, 238) rotate(-6)"><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#e11d48" /><path d="M-8,-2 L-4,2 M-2,-2 L2,2 M4,-2 L8,2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /></g>
+          </g>
+          <g id="hands-flirt" class="hidden">
+            <path d="M168,355 L178,284 Q184,244 196,214 L199,193 C200,189 205,189 205,194 L203,214 C209,213 214,217 213,224 C218,225 220,231 216,238 L204,284 L198,355 Z" fill="url(#skinMain)" stroke="#d99f8c" stroke-width="1.3" stroke-linejoin="round" /><ellipse cx="202" cy="192.5" rx="1.8" ry="2.5" fill="#4b5563" />
+            <g transform="translate(193, 256) rotate(10)"><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#e11d48" /><path d="M-8,-2 L-4,2 M-2,-2 L2,2 M4,-2 L8,2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /></g>
+          </g>
+          <g id="hands-happy" class="hidden">
+            <path d="M136,355 L144,274 Q142,236 155,202 C158,194 166,196 165,206 L163,274 L168,355 Z" fill="url(#skinMain)" stroke="#d99f8c" stroke-width="1.3" /><path d="M264,355 L256,274 Q258,236 245,202 C242,194 234,196 235,206 L237,274 L232,355 Z" fill="url(#skinMain)" stroke="#d99f8c" stroke-width="1.3" />
+            <g transform="translate(153, 248) rotate(-8)"><rect x="-10.5" y="-3" width="21" height="6" rx="3" fill="#e11d48" /><path d="M-7,-2 L-3,2 M-1,-2 L3,2 M5,-2 L8,2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" /></g>
+          </g>
+          <g id="hands-angry" class="hidden">
+            <path d="M126,288 Q178,314 256,298" fill="none" stroke="#262730" stroke-width="24" stroke-linecap="round" /><path d="M274,288 Q222,314 144,298" fill="none" stroke="#1b1c22" stroke-width="24" stroke-linecap="round" /><ellipse cx="146" cy="298" rx="11" ry="8" fill="url(#skinMain)" /><ellipse cx="254" cy="298" rx="11" ry="8" fill="url(#skinMain)" /><rect x="234" y="294" width="6" height="14" rx="2.5" fill="#e11d48" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="absolute bottom-2.5 left-3 right-3 z-20 pointer-events-none">
+        <div id="dialogue-box" class="bg-[#ffffff]/95 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2 shadow-lg transition-all duration-300">
+          <p id="frosya-quote" class="text-xs sm:text-[13px] text-black leading-snug font-bold">
+            Привет... Я Фрося. Кажется, мы только что познакомились. Как тебя зовут?
+          </p>
+        </div>
+      </div>
+    </section>
+        <!-- СРЕДНИЙ БЛОК: Имя, Шкала симпатии и 3 показателя -->
+    <section class="bg-[#23262f] px-5 pt-4 pb-4 border-t border-white/[0.06]">
+      <div class="flex items-center justify-between mb-2">
+        <h1 class="text-2xl sm:text-[26px] font-black tracking-tight text-white">Фрося</h1>
+        <span id="scene-counter-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/[0.06] text-gray-300 border border-white/10">
+          Сцена 1 / 6
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs sm:text-sm font-bold text-gray-300">Шкала симпатии</span>
+          <span id="emotion-status-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#313542] border border-white/10 text-xs font-bold text-pink-200 shadow-sm">
+            <span id="emotion-emoji">✨</span>
+            <span id="emotion-status-text">Знакомится</span>
+          </span>
+        </div>
+        <span id="affection-percent" class="text-sm sm:text-base font-black text-white shrink-0">0%</span>
+      </div>
+
+      <div class="w-full h-3 bg-[#15171d] rounded-full overflow-hidden p-0.5 border border-white/5 mb-4">
+        <div id="affection-bar" class="h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r from-cyan-300 via-sky-300 to-pink-300 shadow-[0_0_14px_rgba(125,211,252,0.75)]" style="width: 0%;"></div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-white/[0.08]">
+        <div>
+          <div class="text-[11px] sm:text-xs font-semibold text-gray-400 mb-0.5">Настроение</div>
+          <div id="stat-mood" class="text-sm sm:text-base font-extrabold text-white truncate">Нейтрально</div>
+        </div>
+        <div class="border-x border-white/[0.08] px-1">
+          <div class="text-[11px] sm:text-xs font-semibold text-gray-400 mb-0.5">Поглаживания</div>
+          <div id="stat-pats" class="text-sm sm:text-base font-extrabold text-white">0</div>
+        </div>
+        <div>
+          <div class="text-[11px] sm:text-xs font-semibold text-gray-400 mb-0.5">Уровень</div>
+          <div id="stat-level" class="text-sm sm:text-base font-extrabold text-white">1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НИЖНИЙ БЛОК: Эмоция и действие + Сюжетные выборы -->
+    <section class="bg-[#1b1d24] p-4 sm:p-5 flex-1 flex flex-col gap-4 border-t border-white/[0.06]">
+      <div>
+        <label for="emotion-select" class="block text-xs sm:text-sm font-bold text-gray-300 mb-2">Эмоция и действие</label>
+        <select id="emotion-select" class="custom-select w-full px-4 py-2.5 rounded-2xl bg-[#262933] hover:bg-[#2d313d] border border-white/10 text-sm font-bold text-white focus:outline-none focus:border-sky-300/60 transition mb-3">
+          <option value="shy">💖 Погладить (Смущённо улыбается)</option>
+          <option value="happy">😊 Радостно улыбается</option>
+          <option value="excited">✨ В восторге</option>
+          <option value="love">😍 Влюблена (Флирт)</option>
+          <option value="surprised">😲 Удивлена</option>
+          <option value="angry">🥺 Обиделась</option>
+        </select>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-pat" class="pill-btn pill-btn-active px-4 py-2 rounded-full bg-[#262933] border border-white/10 text-xs sm:text-sm font-extrabold text-gray-200">Погладить</button>
+          <button id="btn-compliment" class="pill-btn px-4 py-2 rounded-full bg-[#262933] hover:bg-[#303442] border border-white/10 text-xs sm:text-sm font-bold text-gray-200">Сделать комплимент</button>
+          <button id="btn-cherry" class="pill-btn px-4 py-2 rounded-full bg-[#262933] hover:bg-[#303442] border border-white/10 text-xs sm:text-sm font-bold text-gray-200">Угостить черешней</button>
+          <button id="btn-glasses" class="pill-btn px-4 py-2 rounded-full bg-[#262933] hover:bg-[#303442] border border-white/10 text-xs sm:text-sm font-bold text-gray-200">Поправить очки</button>
+          <button id="btn-reset" class="pill-btn px-4 py-2 rounded-full bg-[#262933] hover:bg-rose-500/20 hover:border-rose-400/40 hover:text-rose-200 border border-white/10 text-xs sm:text-sm font-bold text-gray-300">Сброс</button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-white/[0.07]">
+        <div class="flex items-center justify-between mb-2">
+          <span id="scenario-title" class="text-xs font-extrabold uppercase tracking-wider text-pink-300">📍 Сцена 1: Встреча у кофейни</span>
+          <span class="text-[11px] font-semibold text-gray-400">Сюжетный выбор</span>
+        </div>
+        <div id="choices-container" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <div class="text-center py-2 text-[10px] text-gray-500 bg-[#1b1d24] border-t border-white/[0.06]">
+      Music by <a href="https://pixabay.com/users/studiokolomna-2073170/" class="underline hover:text-gray-300" target="_blank">StudioKolomna</a> from <a href="https://pixabay.com/music/" class="underline hover:text-gray-300" target="_blank">Pixabay</a>
+    </div>
+  </main>
+
+  <script>
+    // --- БЛОК МУЗЫКИ ---
+    const bgMusic = new Audio('music.mp3');
+    bgMusic.loop = true; 
+    bgMusic.volume = 0.3; 
+
+    // Запуск музыки при первом клике
+    document.body.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(e => console.log("Ожидание клика для запуска"));
+      }
+    }, { once: true }); 
+    // --------------------
+
+    class SoundEngine {
+      constructor() { this.enabled = true; this.ctx = null; }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+      playTone(freq, type = 'sine', duration = 0.18, delay = 0, gainVal = 0.11) {
+        if (!this.enabled) return;
+        try {
+          this.init(); if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type; osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+      playPositive() { this.playTone(523.25, 'sine', 0.2, 0, 0.1); this.playTone(659.25, 'sine', 0.24, 0.06, 0.1); this.playTone(783.99, 'triangle', 0.32, 0.12, 0.08); }
+      playLove() { this.playTone(587.33, 'sine', 0.22, 0, 0.11); this.playTone(739.99, 'sine', 0.25, 0.07, 0.11); this.playTone(880.00, 'sine', 0.32, 0.14, 0.11); this.playTone(1174.66, 'triangle', 0.42, 0.2, 0.08); }
+      playNegative() { this.playTone(329.63, 'triangle', 0.24, 0, 0.11); this.playTone(261.63, 'triangle', 0.34, 0.12, 0.11); }
+      playSoftPop() { this.playTone(640, 'sine', 0.11, 0, 0.08); }
+    }
+    const sfx = new SoundEngine();
+
+    const EMOTIONS = {
+      shy: { emoji: '💖', statusText: 'Смущённо улыбается', moodShort: 'Влюблена', modeBadge: 'Ласка', sceneBg: 'linear-gradient(180deg, #fce7ee 0%, #f9d5e2 58%, #f5c6d8 100%)', blush: 0.65, eyeMode: 'open', irisShift: 'translate(-2px, 1px)', browLeft: 'M160,138 Q174,134 186,138', browRight: 'M214,138 Q226,134 240,138', mouth: 'calm', handPose: 'cheek', showLoveHearts: false },
+      happy: { emoji: '😊', statusText: 'Радостно улыбается', moodShort: 'Довольна', modeBadge: 'Нежность', sceneBg: 'linear-gradient(180deg, #ffeaf2 0%, #fbd6e6 58%, #f7c4da 100%)', blush: 0.72, eyeMode: 'open', irisShift: 'translate(0px, 0px)', browLeft: 'M160,135 Q174,130 186,136', browRight: 'M214,136 Q226,130 240,135', mouth: 'happy', handPose: 'cheek', showLoveHearts: false },
+      excited: { emoji: '✨', statusText: 'В восторге', moodShort: 'Счастлива', modeBadge: 'Восторг', sceneBg: 'linear-gradient(180deg, #fff0f6 0%, #fcd5e8 58%, #f8c0dc 100%)', blush: 0.85, eyeMode: 'happy', irisShift: 'translate(0px, 0px)', browLeft: 'M160,133 Q174,128 186,134', browRight: 'M214,134 Q226,128 240,133', mouth: 'happy', handPose: 'happy', showLoveHearts: true },
+      love: { emoji: '😍', statusText: 'Влюблена', moodShort: 'Влюблена', modeBadge: 'Флирт', sceneBg: 'linear-gradient(180deg, #ffe2ee 0%, #fbc6dc 58%, #f7aecb 100%)', blush: 0.95, eyeMode: 'love', irisShift: 'translate(0px, 0px)', browLeft: 'M160,136 Q174,132 186,137', browRight: 'M214,137 Q226,132 240,136', mouth: 'shy', handPose: 'flirt', showLoveHearts: true },
+      surprised: { emoji: '😲', statusText: 'Удивлена', moodShort: 'Удивлена', modeBadge: 'Сюрприз', sceneBg: 'linear-gradient(180deg, #f3e8ff 0%, #fae8ff 58%, #f5d0fe 100%)', blush: 0.58, eyeMode: 'open', irisShift: 'translate(0px, 0px) scale(1.1)', browLeft: 'M160,131 Q174,125 186,131', browRight: 'M214,131 Q226,125 240,131', mouth: 'surprised', handPose: 'glasses', showLoveHearts: false },
+      angry: { emoji: '🥺', statusText: 'Обиделась', moodShort: 'Обижена', modeBadge: 'Грусть', sceneBg: 'linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 58%, #b8c4d4 100%)', blush: 0.28, eyeMode: 'open', irisShift: 'translate(3px, 1px)', browLeft: 'M160,135 Q174,140 186,143', browRight: 'M214,143 Q226,140 240,135', mouth: 'angry', handPose: 'angry', showLoveHearts: false }
+    };
+
+    const SCENARIOS = [
+      { title: '📍 Сцена 1: Встреча у кофейни', choices: [
+        { text: '«Тебе так идут эти круглые очки и тёмно-вишнёвый оттенок волос!»', delta: +15, emotion: 'shy', quote: 'Ой, ну перестань, Ангелочек... Я специально подкрасила волосы в черешневый оттенок перед нашей встречей!' },
+        { text: 'Взять ей тёплый раф с вишнёвым сиропом', delta: +5, emotion: 'happy', quote: 'Ты запомнил, что я люблю вишнёвый раф, Ангелочек? Это так мило, спасибо!' },
+        { text: '«Ты снова долго собиралась, я уже замёрз ждать»', delta: -10, emotion: 'angry', quote: 'Хмпф! Ангелочек, я вообще-то старалась выглядеть красиво для тебя, мог бы и потерпеть пять минут!' }
+      ]},
+      { title: '❄️ Сцена 2: Прогулка под первым снегом', choices: [
+        { text: 'Бережно стряхнуть снежинки с её длинных волос и взять за руку', delta: +15, emotion: 'love', quote: 'Твои ладони такие тёплые, Ангелочек... Под снегом с тобой совсем не холодно.' },
+        { text: 'Поймать снежинку и рассмешить Фросю', delta: +5, emotion: 'excited', quote: 'Ха-ха, смотри, Ангелочек, у меня одна снежинка прямо на оправу очков села!' },
+        { text: 'Сказать, что в такую погоду лучше сидеть дома', delta: -10, emotion: 'angry', quote: 'Ну вот, Ангелочек, испортил всю зимнюю романтику...' }
+      ]},
+      { title: '🍒 Сцена 3: Выбор угощения в уютном кафе', choices: [
+        { text: 'Заказать десерт со спелой черешней и горячий шоколад', delta: +15, emotion: 'excited', quote: 'Черешня зимой?! Ты настоящий волшебник, Ангелочек, я в полном восторге!' },
+        { text: 'Поделиться своим кусочком чизкейка', delta: +5, emotion: 'shy', quote: 'Ммм, очень вкусно... Спасибо, что делишься со мной, мой Ангелочек!' },
+        { text: 'Сидеть в телефоне, пока официант принимает заказ', delta: -10, emotion: 'angry', quote: 'Эй, Ангелочек, мы вообще-то на свидании, убери телефон!' }
+      ]},
+      { title: '👓 Сцена 4: Комплимент её образу', choices: [
+        { text: '«В этих очках твои карие глаза кажутся просто бездонными»', delta: +15, emotion: 'love', quote: 'Тс-с, Ангелочек... Не говори таких слов так неожиданно, у меня щёки сразу вспыхнули!' },
+        { text: 'Обратить внимание на её красно-белый браслетик на запястье', delta: +5, emotion: 'surprised', quote: 'Ого, ты заметил мою фенечку, Ангелочек! Это мой любимый талисман на удачу.' },
+        { text: '«Может, без очков тебе было бы лучше?»', delta: -10, emotion: 'angry', quote: 'Ну знаешь, Ангелочек... Вообще-то мне в них очень комфортно и они мне нравятся!' }
+      ]},
+      { title: '🌆 Сцена 5: Уютный вечер под гирляндами', choices: [
+        { text: 'Укутать её в свой шарф и приобнять за плечи', delta: +15, emotion: 'shy', quote: 'Как же уютно, Ангелочек... Можно я ещё минутку так постою рядом с тобой?' },
+        { text: 'Сделать милое совместное селфи на память', delta: +5, emotion: 'happy', quote: 'Смотри, какая классная фотка получилась, Ангелочек! Обязательно скинь мне!' },
+        { text: 'Поторопить её домой, потому что уже поздно', delta: -10, emotion: 'surprised', quote: 'Уже уходим, Ангелочек? А я думала, мы ещё немного погуляем...' }
+      ]},
+      { title: '💖 Сцена 6: Признание под звёздами', choices: [
+        { text: '«Ты самая прекрасная девушка на свете, Фрося. Я очень тебя люблю»', delta: +15, emotion: 'love', quote: 'Я тоже тебя очень люблю, мой Ангелочек... Рядом с тобой я по-настоящему счастлива!' },
+        { text: 'Нежно погладить её по голове и поцеловать в щёчку', delta: +5, emotion: 'excited', quote: 'Мур-мур, Ангелочек... Это лучший вечер в моей жизни!' },
+        { text: 'Неловко промолчать и быстро попрощаться', delta: -10, emotion: 'angry', quote: 'Ну вот, Ангелочек... Я ждала совсем других слов.' }
+      ]}
+    ];
+
+    const state = { affection: 0, pats: 0, emotion: 'shy', scenarioIndex: 0, isPaused: false, isGameOver: false, lastSwipeTime: 0 };
+
+    const els = {
+      appCard: document.getElementById('app-card'), sceneContainer: document.getElementById('scene-container'), modeBadgeText: document.getElementById('mode-badge-text'), emotionEmoji: document.getElementById('emotion-emoji'), emotionStatusText: document.getElementById('emotion-status-text'), affectionPercent: document.getElementById('affection-percent'), affectionBar: document.getElementById('affection-bar'), statMood: document.getElementById('stat-mood'), statPats: document.getElementById('stat-pats'), statLevel: document.getElementById('stat-level'), frosyaQuote: document.getElementById('frosya-quote'), sceneCounterPill: document.getElementById('scene-counter-pill'), scenarioTitle: document.getElementById('scenario-title'), choicesContainer: document.getElementById('choices-container'), emotionSelect: document.getElementById('emotion-select'), fxLayer: document.getElementById('fx-layer'), character: document.getElementById('frosya-character'), blush: document.getElementById('frosya-blush'), loveAuraHearts: document.getElementById('love-aura-hearts'), eyesOpen: document.getElementById('eyes-open'), eyesHappy: document.getElementById('eyes-happy'), eyesLove: document.getElementById('eyes-love'), irisLeft: document.getElementById('iris-left'), irisRight: document.getElementById('iris-right'), browLeft: document.getElementById('brow-left'), browRight: document.getElementById('brow-right'), mouthCalm: document.getElementById('mouth-calm'), mouthShy: document.getElementById('mouth-shy'), mouthHappy: document.getElementById('mouth-happy'), mouthAngry: document.getElementById('mouth-angry'), mouthSurprised: document.getElementById('mouth-surprised'), handsCheek: document.getElementById('hands-cheek'), handsGlasses: document.getElementById('hands-glasses'), handsFlirt: document.getElementById('hands-flirt'), handsHappy: document.getElementById('hands-happy'), handsAngry: document.getElementById('hands-angry')
+    };
+
+    function setEmotion(emotionKey) {
+      const cfg = EMOTIONS[emotionKey] || EMOTIONS.shy;
+      state.emotion = emotionKey;
+      els.emotionEmoji.textContent = cfg.emoji; els.emotionStatusText.textContent = cfg.statusText; els.statMood.textContent = cfg.moodShort; els.modeBadgeText.textContent = cfg.modeBadge; els.emotionSelect.value = emotionKey;
+      els.sceneContainer.style.background = cfg.sceneBg; els.loveAuraHearts.style.opacity = cfg.showLoveHearts ? '1' : '0';
+      els.blush.style.opacity = cfg.blush;
+      els.eyesOpen.classList.toggle('hidden', cfg.eyeMode !== 'open'); els.eyesHappy.classList.toggle('hidden', cfg.eyeMode !== 'happy'); els.eyesLove.classList.toggle('hidden', cfg.eyeMode !== 'love');
+      els.irisLeft.style.transform = cfg.irisShift; els.irisRight.style.transform = cfg.irisShift;
+      els.browLeft.setAttribute('d', cfg.browLeft); els.browRight.setAttribute('d', cfg.browRight);
+      els.mouthCalm.classList.toggle('hidden', cfg.mouth !== 'calm'); els.mouthShy.classList.toggle('hidden', cfg.mouth !== 'shy'); els.mouthHappy.classList.toggle('hidden', cfg.mouth !== 'happy'); els.mouthAngry.classList.toggle('hidden', cfg.mouth !== 'angry'); els.mouthSurprised.classList.toggle('hidden', cfg.mouth !== 'surprised');
+      els.handsCheek.classList.toggle('hidden', cfg.handPose !== 'cheek'); els.handsGlasses.classList.toggle('hidden', cfg.handPose !== 'glasses'); els.handsFlirt.classList.toggle('hidden', cfg.handPose !== 'flirt'); els.handsHappy.classList.toggle('hidden', cfg.handPose !== 'happy'); els.handsAngry.classList.toggle('hidden', cfg.handPose !== 'angry');
+      els.character.classList.remove('frosya-react-happy', 'frosya-react-angry'); void els.character.offsetWidth;
+      if (emotionKey === 'excited' || emotionKey === 'happy' || emotionKey === 'love') els.character.classList.add('frosya-react-happy');
+      else if (emotionKey === 'angry') els.character.classList.add('frosya-react-angry');
+    }
+
+    function calculateLevel() {
+      const base = Math.floor(state.affection / 25) + 1;
+      const bonus = Math.floor(state.scenarioIndex / 2);
+      return Math.min(5, Math.max(1, Math.max(base, Math.min(4, base + bonus - 1))));
+    }
+
+    function updateAffection(delta, x = 200, y = 135) {
+      state.affection = Math.max(0, Math.min(100, state.affection + delta));
+      els.affectionPercent.textContent = `${state.affection}%`;
+      els.affectionBar.style.width = `${state.affection}%`;
+      els.statLevel.textContent = calculateLevel();
+      if (state.affection <= 25) els.affectionBar.className = 'h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r from-indigo-400 to-rose-400 shadow-[0_0_12px_rgba(129,140,248,0.6)]';
+      else els.affectionBar.className = 'h-full rounded-full transition-all duration-500 ease-out bg-gradient-to-r from-cyan-300 via-sky-300 to-pink-300 shadow-[0_0_14px_rgba(125,211,252,0.75)]';
+      if (delta !== 0) spawnFloatingDelta(delta, x, y);
+    }
+
+    function spawnParticles(x, y, emojis = ['💖', '🍒', '✨'], count = 5) {
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div'); el.className = 'floating-particle text-lg sm:text-xl'; el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const dx = (Math.random() - 0.5) * 115; const rot = (Math.random() - 0.5) * 50;
+        el.style.left = `${x}px`; el.style.top = `${y}px`; el.style.setProperty('--dx', `${dx}px`); el.style.setProperty('--rot', `${rot}deg`);
+        els.fxLayer.appendChild(el); setTimeout(() => el.remove(), 1150);
+      }
+    }
+
+    function spawnFloatingDelta(delta, x, y) {
+      const el = document.createElement('div'); el.className = `floating-delta ${delta > 0 ? 'text-pink-600' : 'text-slate-700'}`;
+      el.textContent = delta > 0 ? `+${delta}% 💖` : `${delta}% 💔`; el.style.left = `${x}px`; el.style.top = `${y}px`;
+      els.fxLayer.appendChild(el); setTimeout(() => el.remove(), 1250);
+    }
+
+    function highlightPillButton(activeBtnId) {
+      ['btn-pat', 'btn-compliment', 'btn-cherry', 'btn-glasses'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('pill-btn-active', id === activeBtnId);
+      });
+    }
+
+    function renderCurrentScenario() {
+      const idx = state.scenarioIndex % SCENARIOS.length;
+      const scenario = SCENARIOS[idx];
+      els.sceneCounterPill.textContent = `Сцена ${idx + 1} / ${SCENARIOS.length}`;
+      els.scenarioTitle.textContent = scenario.title;
+      els.choicesContainer.innerHTML = '';
+      scenario.choices.forEach((choice) => {
+        const btn = document.createElement('button');
+        btn.className = 'pill-btn w-full text-left px-3.5 py-2.5 rounded-2xl bg-[#262933] hover:bg-[#2f3340] border border-white/[0.08] hover:border-pink-300/40 text-xs sm:text-[13px] font-semibold text-gray-100 flex items-center justify-between gap-2.5 shadow-sm';
+        btn.innerHTML = `<span class="leading-snug">${choice.text}</span><span class="shrink-0 w-5 h-5 rounded-full bg-white/[0.06] flex items-center justify-center text-pink-300 text-xs">›</span>`;
+        btn.addEventListener('click', () => {
+          if (state.isGameOver) return;
+          setEmotion(choice.emotion); els.frosyaQuote.textContent = choice.quote;
+          if (choice.delta > 0) {
+            if (choice.emotion === 'love' || choice.emotion === 'excited') { sfx.playLove(); spawnParticles(200, 140, ['💖', '🍒', '✨', '💕'], 7); }
+            else { sfx.playPositive(); spawnParticles(200, 140, ['❤️', '✨', '🌸'], 5); }
+          } else { sfx.playNegative(); spawnParticles(200, 140, ['💧', '💢'], 3); }
+          updateAffection(choice.delta, 200, 115); state.scenarioIndex++;
+          if (!state.isGameOver) renderCurrentScenario();
+        });
+        els.choicesContainer.appendChild(btn);
+      });
+    }
+
+    function handlePat(x = 200, y = 115) {
+      if (state.isGameOver) return;
+      state.pats += 1; els.statPats.textContent = state.pats; highlightPillButton('btn-pat');
+      const quotes = ['Ммм, Ангелочек... Когда ты гладишь меня по волосам, сразу так тепло и спокойно на душе!', 'Ой, Ангелочек, не гладь так нежно, я же совсем смущаюсь...', 'У тебя такие тёплые руки, Ангелочек... Щёки сразу краснеют!', 'Мур-мур, мой Ангелочек... Я готова сидеть так вечность!'];
+      const targetEmotion = state.pats % 4 === 0 ? 'love' : 'shy';
+      setEmotion(targetEmotion); els.eyesOpen.classList.add('hidden'); els.eyesHappy.classList.remove('hidden');
+      setTimeout(() => { if (!state.isGameOver && EMOTIONS[state.emotion].eyeMode === 'open') { els.eyesOpen.classList.remove('hidden'); els.eyesHappy.classList.add('hidden'); } }, 650);
+      els.frosyaQuote.textContent = quotes[state.pats % quotes.length];
+      sfx.playPositive(); spawnParticles(x, y, ['💖', '✨', '🍒'], 5); updateAffection(+3, x, y - 12);
+    }
+
+    function resetGame() {
+      sfx.playSoftPop(); state.affection = 0; state.pats = 0; state.scenarioIndex = 0; state.isGameOver = false;
+      els.statPats.textContent = '0';
+      els.frosyaQuote.textContent = 'Привет... Я Фрося. Кажется, мы только что познакомились. Как тебя зовут?';
+      highlightPillButton('btn-pat'); setEmotion('shy'); updateAffection(0); renderCurrentScenario();
+    }
+
+    function startBlinking() {
+      setInterval(() => {
+        if (state.isPaused) return;
+        const cfg = EMOTIONS[state.emotion];
+        if (cfg && cfg.eyeMode === 'open') {
+          els.eyesOpen.classList.add('hidden'); els.eyesHappy.classList.remove('hidden');
+          setTimeout(() => { if (EMOTIONS[state.emotion].eyeMode === 'open') { els.eyesOpen.classList.remove('hidden'); els.eyesHappy.classList.add('hidden'); } }, 140);
+        }
+      }, 3800);
+    }
+
+    els.sceneContainer.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      const rect = els.sceneContainer.getBoundingClientRect();
+      handlePat(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    els.sceneContainer.addEventListener('touchmove', (e) => {
+      const now = Date.now(); if (now - state.lastSwipeTime < 420) return;
+      const touch = e.touches[0]; if (!touch) return;
+      const rect = els.sceneContainer.getBoundingClientRect(); const y = touch.clientY - rect.top;
+      if (y < 230) { state.lastSwipeTime = now; handlePat(touch.clientX - rect.left, y); }
+    }, { passive: true });
+
+    els.emotionSelect.addEventListener('change', (e) => { sfx.playSoftPop(); setEmotion(e.target.value); });
+    document.getElementById('btn-pat').addEventListener('click', () => handlePat(200, 115));
+    document.getElementById('btn-compliment').addEventListener('click', () => {
+      if (state.isGameOver) return; highlightPillButton('btn-compliment'); sfx.playLove(); setEmotion('love');
+      els.frosyaQuote.textContent = 'Ты у меня самый лучший, Ангелочек! Всегда знаешь, как заставить моё сердечко биться быстрее!';
+      spawnParticles(200, 140, ['😍', '💖', '✨'], 6); updateAffection(+6, 200, 120);
+    });
+    document.getElementById('btn-cherry').addEventListener('click', () => {
+      if (state.isGameOver) return; highlightPillButton('btn-cherry'); sfx.playPositive(); setEmotion('excited');
+      els.frosyaQuote.textContent = 'Ммм, черешня! Только ты знаешь, как меня порадовать, Ангелочек — прямо под цвет моих волос!';
+      spawnParticles(200, 140, ['🍒', '✨', '❤️'], 6); updateAffection(+5, 200, 120);
+    });
+    document.getElementById('btn-glasses').addEventListener('click', () => {
+      if (state.isGameOver) return; highlightPillButton('btn-glasses'); sfx.playSoftPop(); setEmotion('surprised');
+      els.frosyaQuote.textContent = 'Ой, Ангелочек, очки опять немного сползли? Спасибо, что так заботливо поправил!';
+      spawnParticles(200, 145, ['👓', '✨', '💕'], 4); updateAffection(+4, 200, 120);
+    });
+    document.getElementById('btn-reset').addEventListener('click', resetGame);
+
+    document.getElementById('pause-toggle-btn').addEventListener('click', () => {
+      state.isPaused = !state.isPaused; els.appCard.classList.toggle('paused', state.isPaused);
+      document.getElementById('pause-icon').classList.toggle('hidden', state.isPaused); document.getElementById('play-icon').classList.toggle('hidden', !state.isPaused);
+    });
+
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      sfx.enabled = !sfx.enabled;
+      if (sfx.enabled) { bgMusic.play(); sfx.playSoftPop(); } else { bgMusic.pause(); }
+      document.getElementById('sound-icon-on').classList.toggle('hidden', !sfx.enabled);
+      document.getElementById('sound-icon-off').classList.toggle('hidden', sfx.enabled);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setEmotion('shy'); updateAffection(0); renderCurrentScenario(); startBlinking();
+    });
+  </script>
+</body>
+</html>
